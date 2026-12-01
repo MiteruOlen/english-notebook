@@ -1,6 +1,6 @@
 # English Notebook
 
-**Version 2.1.0**
+**Version 2.2.0**
 
 English Notebook is a small app for learning words, phrases and grammar from your own lessons. It started as a way to practise the lessons from a YouTube English course, but it works for any language: you can learn English with Russian or Ukrainian translations, Spanish with English translations, and so on.
 
@@ -81,6 +81,7 @@ The **book icon** at the top of the home screen (and on lesson pages and in Sett
 - **Per page:** 20, 50, 100 or all, with page buttons above and below the list. Each row shows its lesson, when it's due next and how many mistakes it has had.
 - **Practise these** starts a round with up to 20 words from the list as it's filtered. It's practice only: stars don't change.
 - **Hide a word** with the ⊘ button on its row, for words you don't want to learn yet. A hidden word is left out of lessons, the daily review, games, *Tricky words* and tests; its stars and review date wait for it. **Show → Hidden** lists them, and the same button brings a word back. In a lesson's word list, hidden words are struck through.
+- You can also hide a word **while you practise it**: the ⊘ button at the top of a lesson step, *Repeat lesson*, the daily review, *Tricky words* or *Practise these*. It asks first (Cancel is selected, so a stray Enter does nothing; Esc closes it). The word leaves the round straight away and doesn't count as a mistake. Grammar sentences and tests don't have the button.
 - With sections, the lesson filter is grouped by section, with *All of A1* and so on.
 - Sort, *Show*, lesson and page size are remembered.
 - It isn't available during tests or exercises.
@@ -182,6 +183,7 @@ Version numbers follow three rules: the last number goes up for fixes, renames a
 
 | Version | What changed |
 |---|---|
+| 2.2.0 | Hide a word during an exercise (⊘ at the top, with a confirmation) |
 | 2.1.0 | Hide words (and bring them back) from the vocabulary page; sections for levels or topics, with lesson numbers per section |
 | 2.0.1 | Fix: "I was right" after a small typo in the review could set a word to an old star count |
 | 2.0.0 | Only the daily review changes a word's stars and mistakes; lessons, games, practice and tests just add new words at 0 stars |

@@ -313,6 +313,7 @@ button.stat{font:inherit;color:inherit;text-align:left;cursor:pointer}
 button.stat[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
 .vbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .vmist{color:var(--bad)}
+.icon-btn[hidden]{display:none}
 .vhide{border:0;background:none;color:var(--muted);width:34px;height:34px;border-radius:9px;display:grid;place-items:center;flex:none;cursor:pointer}
 .vhide:hover,.vhide:focus-visible{background:var(--accent-soft);color:var(--accent)}
 .vrow.off .vtext,.wl .off{opacity:.45;text-decoration:line-through}
@@ -333,7 +334,7 @@ button.stat[aria-pressed="true"]{border-color:var(--accent);background:var(--acc
 <div id="app"></div>
 
 <script>
-const APP_VERSION = "2.1.0";
+const APP_VERSION = "2.2.0";
 const PAGE_SIZE = 10;
 let dayPage = null;   // which page of days the home screen shows (null = the one with the current day)
 const DAYS_DIR = "lessons/";   // lesson files: lessons/lesson-01.yaml, lessons/lesson-02.yaml, ...
@@ -407,7 +408,7 @@ ru:{
   noAnswer:"нет ответа", testMistakes:"Ошибки в тесте", history:"Прошлые попытки",
   e_testCovers:"В тесте не указано, по каким он урокам. Добавь строку вида «covers: [1, 2, 3]».", e_testCode:"В тесте нет кода. В файле должна быть строка «code: …».",
   delTest:"Удалить этот тест", delTestQ:n=>`Удалить тест ${n}? Результаты сохранятся.`,
-  vocab:"Словарь", vWords:"Слова", vPhrases:"Фразы", vSearch:"Поиск на любом из двух языков",vAll:"Все",vStDue:"Повторить сегодня",vStMist:"С ошибками",vSortBy:"Сортировка",vLessonF:"Урок",vLessonAll:"Все уроки",vPer:"На странице",vPerAll:"Все",vSortStrong:"Сильные сначала",vSortNext:"Ближайшее повторение",vSortMist:"Больше ошибок",vSortRecent:"Недавние",vSortZA:"Я–А",vRange:(a,b,n)=>`${a}–${b} из ${n}`,vInDays:n=>`через ${nw(n,"days")}`,vMistT:n=>`ошибок: ${n}`,vPractise:n=>`Повторить эти · ${n}`,vStatus:"Показать",vStHidden:"Скрытые",vHide:"Скрыть слово: убрать из уроков, повторения и игр",vUnhide:"Вернуть",vHiddenT:"скрыто",vSecAll:x=>`Весь ${x}`,secH:"Раздел",secNone:"Другое", vSortLesson:"По урокам", vSortWeak:"Слабые сначала", vSortAZ:"А–Я",
+  vocab:"Словарь", vWords:"Слова", vPhrases:"Фразы", vSearch:"Поиск на любом из двух языков",vAll:"Все",vStDue:"Повторить сегодня",vStMist:"С ошибками",vSortBy:"Сортировка",vLessonF:"Урок",vLessonAll:"Все уроки",vPer:"На странице",vPerAll:"Все",vSortStrong:"Сильные сначала",vSortNext:"Ближайшее повторение",vSortMist:"Больше ошибок",vSortRecent:"Недавние",vSortZA:"Я–А",vRange:(a,b,n)=>`${a}–${b} из ${n}`,vInDays:n=>`через ${nw(n,"days")}`,vMistT:n=>`ошибок: ${n}`,vPractise:n=>`Повторить эти · ${n}`,vStatus:"Показать",vStHidden:"Скрытые",hideW:"Скрыть это слово",hideQ:w=>`Скрыть «${w}»? Оно не будет появляться в уроках, повторении и играх, пока ты его не вернёшь (Словарь → Показать → Скрытые).`,hideYes:"Скрыть",vHide:"Скрыть слово: убрать из уроков, повторения и игр",vUnhide:"Вернуть",vHiddenT:"скрыто",vSecAll:x=>`Весь ${x}`,secH:"Раздел",secNone:"Другое", vSortLesson:"По урокам", vSortWeak:"Слабые сначала", vSortAZ:"А–Я",
   vNew:"ещё не учили", vNone:"Ничего не найдено.", vDue:"повторить сегодня", lessonShort:n=>`урок ${n}`, vLearned:"Выучено (5 ★)", vLearning:"Учатся (0–4 ★)", vNewCount:"Новые",
   vHint:"Слово из пройденного урока начинает с 0 звёзд. Звёзды меняются только в ежедневном повторении: каждое вовремя пройденное повторение добавляет звезду (промежутки растут: 1, 3, 7, 14, 30 дней), пять звёзд — выучено надолго. Ошибка в повторении отнимает две звезды, и слово возвращается завтра. Уроки, игры, тренировка и контрольные звёзды не меняют.",
   starsAria:(a,b)=>`${a} из ${b} звёзд`, codeAria:"Код прогресса", answerAria:"Ответ"
@@ -463,7 +464,7 @@ uk:{
   noAnswer:"немає відповіді", testMistakes:"Помилки в тесті", history:"Попередні спроби",
   e_testCovers:"У тесті не вказано, за якими він уроками. Додай рядок на кшталт «covers: [1, 2, 3]».", e_testCode:"У тесті немає коду. У файлі має бути рядок «code: …».",
   delTest:"Видалити цей тест", delTestQ:n=>`Видалити тест ${n}? Результати збережуться.`,
-  vocab:"Словник", vWords:"Слова", vPhrases:"Фрази", vSearch:"Пошук будь-якою з двох мов",vAll:"Усі",vStDue:"Повторити сьогодні",vStMist:"З помилками",vSortBy:"Сортування",vLessonF:"Урок",vLessonAll:"Усі уроки",vPer:"На сторінці",vPerAll:"Усі",vSortStrong:"Сильні спочатку",vSortNext:"Найближче повторення",vSortMist:"Більше помилок",vSortRecent:"Нещодавні",vSortZA:"Я–А",vRange:(a,b,n)=>`${a}–${b} з ${n}`,vInDays:n=>`через ${nw(n,"days")}`,vMistT:n=>`помилок: ${n}`,vPractise:n=>`Повторити ці · ${n}`,vStatus:"Показати",vStHidden:"Приховані",vHide:"Приховати слово: прибрати з уроків, повторення та ігор",vUnhide:"Повернути",vHiddenT:"приховано",vSecAll:x=>`Увесь ${x}`,secH:"Розділ",secNone:"Інше", vSortLesson:"За уроками", vSortWeak:"Слабкі спочатку", vSortAZ:"А–Я",
+  vocab:"Словник", vWords:"Слова", vPhrases:"Фрази", vSearch:"Пошук будь-якою з двох мов",vAll:"Усі",vStDue:"Повторити сьогодні",vStMist:"З помилками",vSortBy:"Сортування",vLessonF:"Урок",vLessonAll:"Усі уроки",vPer:"На сторінці",vPerAll:"Усі",vSortStrong:"Сильні спочатку",vSortNext:"Найближче повторення",vSortMist:"Більше помилок",vSortRecent:"Нещодавні",vSortZA:"Я–А",vRange:(a,b,n)=>`${a}–${b} з ${n}`,vInDays:n=>`через ${nw(n,"days")}`,vMistT:n=>`помилок: ${n}`,vPractise:n=>`Повторити ці · ${n}`,vStatus:"Показати",vStHidden:"Приховані",hideW:"Приховати це слово",hideQ:w=>`Приховати «${w}»? Воно не з'являтиметься в уроках, повторенні та іграх, доки ти його не повернеш (Словник → Показати → Приховані).`,hideYes:"Приховати",vHide:"Приховати слово: прибрати з уроків, повторення та ігор",vUnhide:"Повернути",vHiddenT:"приховано",vSecAll:x=>`Увесь ${x}`,secH:"Розділ",secNone:"Інше", vSortLesson:"За уроками", vSortWeak:"Слабкі спочатку", vSortAZ:"А–Я",
   vNew:"ще не вчили", vNone:"Нічого не знайдено.", vDue:"повторити сьогодні", lessonShort:n=>`урок ${n}`, vLearned:"Вивчено (5 ★)", vLearning:"Вчаться (0–4 ★)", vNewCount:"Нові",
   vHint:"Слово з пройденого уроку починає з 0 зірок. Зірки змінюються тільки в щоденному повторенні: кожне вчасно пройдене повторення додає зірку (проміжки ростуть: 1, 3, 7, 14, 30 днів), п'ять зірок — вивчено надовго. Помилка в повторенні забирає дві зірки, і слово повертається завтра. Уроки, ігри, тренування й контрольні зірок не змінюють.",
   starsAria:(a,b)=>`${a} з ${b} зірок`, codeAria:"Код прогресу", answerAria:"Відповідь"
@@ -519,7 +520,7 @@ en:{
   noAnswer:"no answer", testMistakes:"Mistakes in the test", history:"Earlier attempts",
   e_testCovers:"The test doesn't say which lessons it covers. Add a line like “covers: [1, 2, 3]”.", e_testCode:"The test has no code. The file needs a line “code: …”.",
   delTest:"Delete this test", delTestQ:n=>`Delete test ${n}? The results are kept.`,
-  vocab:"Vocabulary", vWords:"Words", vPhrases:"Phrases", vSearch:"Search in either language",vAll:"All",vStDue:"Review today",vStMist:"With mistakes",vSortBy:"Sort",vLessonF:"Lesson",vLessonAll:"All lessons",vPer:"Per page",vPerAll:"All",vSortStrong:"Strongest first",vSortNext:"Next review",vSortMist:"Most mistakes",vSortRecent:"Recently studied",vSortZA:"Z–A",vRange:(a,b,n)=>`${a}–${b} of ${n}`,vInDays:n=>`in ${nw(n,"days")}`,vMistT:n=>`mistakes: ${n}`,vPractise:n=>`Practise these · ${n}`,vStatus:"Show",vStHidden:"Hidden",vHide:"Hide this word: leave it out of lessons, review and games",vUnhide:"Unhide",vHiddenT:"hidden",vSecAll:x=>`All of ${x}`,secH:"Section",secNone:"Other", vSortLesson:"By lesson", vSortWeak:"Weakest first", vSortAZ:"A–Z",
+  vocab:"Vocabulary", vWords:"Words", vPhrases:"Phrases", vSearch:"Search in either language",vAll:"All",vStDue:"Review today",vStMist:"With mistakes",vSortBy:"Sort",vLessonF:"Lesson",vLessonAll:"All lessons",vPer:"Per page",vPerAll:"All",vSortStrong:"Strongest first",vSortNext:"Next review",vSortMist:"Most mistakes",vSortRecent:"Recently studied",vSortZA:"Z–A",vRange:(a,b,n)=>`${a}–${b} of ${n}`,vInDays:n=>`in ${nw(n,"days")}`,vMistT:n=>`mistakes: ${n}`,vPractise:n=>`Practise these · ${n}`,vStatus:"Show",vStHidden:"Hidden",hideW:"Hide this word",hideQ:w=>`Hide «${w}»? It won't come up in lessons, the review or games until you bring it back (Vocabulary → Show → Hidden).`,hideYes:"Hide",vHide:"Hide this word: leave it out of lessons, review and games",vUnhide:"Unhide",vHiddenT:"hidden",vSecAll:x=>`All of ${x}`,secH:"Section",secNone:"Other", vSortLesson:"By lesson", vSortWeak:"Weakest first", vSortAZ:"A–Z",
   vNew:"not studied yet", vNone:"Nothing found.", vDue:"review today", lessonShort:n=>`lesson ${n}`, vLearned:"Learned (5 ★)", vLearning:"Learning (0–4 ★)", vNewCount:"New",
   vHint:"A word you've met in a lesson starts at 0 stars. Stars change only in the daily review: each review passed on time adds one (the gaps grow: 1, 3, 7, 14, 30 days), five stars means learned for the long run. A mistake in the review costs two stars, and the word comes back tomorrow. Lessons, games, practice and tests don't change stars.",
   starsAria:(a,b)=>`${a} of ${b} stars`, codeAria:"Progress code", answerAria:"Answer"
@@ -976,18 +977,42 @@ function runQuiz(cfg, replay){
   const learn = cfg.day ? cfg.day.learn : cur().learn;
   Q={cfg, learn, queue:shuffle(qs.slice()), total:qs.length, done:0, first:0, wrong:new Map(), streak:0, cur:null, answered:false};
   app().innerHTML = `
-  <div class="top"><button class="icon-btn" type="button" id="x" aria-label="${t("close")}">${ICON.close}</button><div class="grow"><span class="kind">${cfg.day?esc(secPre(cfg.day)+t("dayN",cfg.day.day))+" · ":""}${esc(cfg.title)}</span></div></div>
+  <div class="top"><button class="icon-btn" type="button" id="x" aria-label="${t("close")}">${ICON.close}</button><div class="grow"><span class="kind">${cfg.day?esc(secPre(cfg.day)+t("dayN",cfg.day.day))+" · ":""}${esc(cfg.title)}</span></div><button class="icon-btn" type="button" id="hidew" hidden title="${t("hideW")}" aria-label="${t("hideW")}">${ICON.eyeOff}</button></div>
+  <div id="hideBox"></div>
   <div class="playbar" id="pb"></div>
   <div class="stage" id="stage"></div>`;
   $("#x").onclick=()=>leavePlay(cfg.day);
+  $("#hidew").onclick=askHideCurrent;
+  nextQ();
+}
+// Hide the word on screen, after a confirmation (Cancel is focused, so a stray Enter does nothing)
+function askHideCurrent(){
+  const it=Q&&Q.cur&&Q.cur.it; if(!it) return;
+  $("#hideBox").innerHTML=`<div class="confirm" role="alertdialog" aria-label="${t("hideW")}"><span>${esc(t("hideQ",it.en))}</span><div class="row"><button class="btn sec tiny" type="button" id="hNo">${t("cancel")}</button><button class="btn danger tiny" type="button" id="hYes">${t("hideYes")}</button></div></div>`;
+  const close=()=>{ $("#hideBox").innerHTML=""; $("#hidew").focus({preventScroll:true}) };
+  $("#hNo").onclick=close;
+  $("#hYes").onclick=()=>{ $("#hideBox").innerHTML=""; hideCurrent(it) };
+  $("#hNo").focus({preventScroll:true});
+}
+function hideCurrent(it){
+  P.hidden[it.key]=true; save();
+  const same=q=>q.it&&q.it.key===it.key, cur=Q.cur;
+  const curDone = Q.answered && !Q.queue.includes(cur);   // already answered right: it stays counted
+  const gone=new Set(Q.queue.filter(same).map(qid)); if(!curDone) gone.add(qid(cur));
+  Q.queue=Q.queue.filter(q=>!same(q));
+  gone.forEach(id=>Q.wrong.delete(id));   // not a mistake, and not in "Retry mistakes"
+  Q.total-=gone.size;
+  if(Q.total<=0) return leavePlay(Q.cfg.day);
   nextQ();
 }
 function pbar(){ const pct=Math.round(Q.done/Q.total*100); $("#pb").innerHTML=`<span>${Q.done} / ${Q.total}</span><div class="bar"><i style="width:${pct}%"></i></div>${Q.streak>=3?`<span class="streakchip">${t("series",Q.streak)}</span>`:""}` }
 const qid = q => q.t+":"+(q.it?q.it.key:q.g.full);
 function nextQ(){
   if(!Q) return; pbar();
+  const hb=$("#hideBox"); if(hb) hb.innerHTML="";
   if(!Q.queue.length) return finishQuiz();
   Q.cur=Q.queue.shift(); Q.answered=false;
+  const hw=$("#hidew"); if(hw) hw.hidden=!Q.cur.it;   // grammar sentences can't be hidden
   ({card:qCard,choice:qChoice,type:qType,build:qBuild,gram:qGram})[Q.cur.t](Q.cur);
 }
 function answer(ok,{typed=false,silent=false,soft=false}={}){
@@ -1793,7 +1818,7 @@ function renderSettings(){
 
 /* ================= keyboard shortcuts ================= */
 // Works in lessons (#stage) and tests (#tstage); other screens keep normal browser keys.
-const playStage = () => document.getElementById("stage") || document.getElementById("tstage");
+const playStage = () => { const h=document.getElementById("hideBox"); return h&&h.firstChild ? h : document.getElementById("stage") || document.getElementById("tstage") };
 const typingNow = () => { const a=document.activeElement; return !!a && (a.tagName==="INPUT"||a.tagName==="TEXTAREA") && !a.readOnly };
 const inside = (el,sel) => !!el && el!==document.body && !!el.closest && !!el.closest(sel);
 document.addEventListener("keydown",e=>{
@@ -1810,6 +1835,7 @@ document.addEventListener("keydown",e=>{
     f[i].focus({preventScroll:true});
     return;
   }
+  if(st.id==="hideBox"){ if(e.key==="Escape"){ e.preventDefault(); $("#hNo").click() } return }
   if(typingNow()) return;
   const lessonDone = st.id==="stage" && Q && Q.answered;
   // choose an option: 1–4 or A S D F (Settings → Keyboard)
